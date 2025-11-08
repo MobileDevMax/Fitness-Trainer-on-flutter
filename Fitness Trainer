@@ -1,0 +1,132 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(FitnessApp());
+
+class FitnessApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Fitness Trainer',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: MainScreen(),
+    );
+  }
+}
+
+class MainScreen extends StatefulWidget {
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  int _selectedIndex = 0;
+
+  static List<Widget> _pages = [
+    WorkoutsPage(),
+    MealPlansPage(),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Fitness Trainer'),
+      ),
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.fitness_center),
+            label: 'Workouts',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.restaurant),
+            label: 'Meal Plans',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class WorkoutsPage extends StatelessWidget {
+  final List<Map<String, String>> workouts = [
+    {
+      'name': 'Push-ups',
+      'duration': '3 sets of 15 reps',
+    },
+    {
+      'name': 'Squats',
+      'duration': '4 sets of 12 reps',
+    },
+    {
+      'name': 'Jump Rope',
+      'duration': '10 minutes',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: workouts.length,
+      itemBuilder: (context, index) {
+        final workout = workouts[index];
+        return Card(
+          margin: EdgeInsets.all(8.0),
+          child: ListTile(
+            leading: Icon(Icons.fitness_center),
+            title: Text(workout['name']!),
+            subtitle: Text(workout['duration']!),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class MealPlansPage extends StatelessWidget {
+  final List<Map<String, String>> mealPlans = [
+    {
+      'day': 'Monday',
+      'meals': 'Breakfast: Oatmeal\nLunch: Grilled Chicken Salad\nDinner: Salmon with Veggies',
+    },
+    {
+      'day': 'Tuesday',
+      'meals': 'Breakfast: Smoothie\nLunch: Quinoa Salad\nDinner: Stir-fried Tofu',
+    },
+    {
+      'day': 'Wednesday',
+      'meals': 'Breakfast: Eggs and Avocado\nLunch: Turkey Wrap\nDinner: Beef Stir-fry',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: mealPlans.length,
+      itemBuilder: (context, index) {
+        final mealPlan = mealPlans[index];
+        return ExpansionTile(
+          leading: Icon(Icons.restaurant_menu),
+          title: Text(mealPlan['day']!),
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(mealPlan['meals']!),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
